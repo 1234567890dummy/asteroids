@@ -1,5 +1,6 @@
 import pygame
-from logger import log_state
+import sys
+from logger import log_state, log_event
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
 from asteroid import Asteroid
@@ -35,8 +36,13 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
-        for entity in drawable:
-            entity.draw(screen)
+        for object in asteroids:
+            if object.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+        for object in drawable:
+            object.draw(screen)
         pygame.display.flip()
 
 
