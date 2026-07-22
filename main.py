@@ -46,9 +46,9 @@ def main():
                 sys.exit()
             for shot in shots:
                 if shot.collides_with(asteroid):
-                    log_event("asteroid_hit")
+                    log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
         for object in drawable:
             object.draw(screen)
